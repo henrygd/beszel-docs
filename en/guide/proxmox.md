@@ -126,7 +126,12 @@ Other options are not removed, so check that they don't contain secrets. Use a t
 
 ## Troubleshooting
 
-Start with the agent logs:
+If Beszel shows one of these messages instead of the guests table, see the matching section:
+
+- **Unable to get Proxmox guests from ...**: see [`Proxmox API unavailable`](#proxmox-api-unavailable).
+- **No guests found.**: see [Guests are missing](#missing-guests).
+
+For more information, check the agent logs:
 
 ```bash
 journalctl -u beszel-agent | grep -i proxmox
@@ -154,7 +159,9 @@ The agent keeps retrying, so you don't need to restart it unless you change its 
 
 ### Guests are missing {#missing-guests}
 
-If the logs say `Proxmox node CPU count unavailable`, the token probably doesn't have the `PVEAuditor` role on `/`. Proxmox leaves out guests that the token can't access instead of returning an error. To see the token's permissions, run this on the node:
+First, check the token's permissions. Proxmox leaves out guests that the token can't access instead of returning an error, so there may be nothing in the logs. If the logs say `Proxmox node CPU count unavailable`, the token probably doesn't have the `PVEAuditor` role on `/`.
+
+To see the token's permissions, run this on the node:
 
 ```bash
 pveum user token permissions beszel@pve monitor
@@ -173,7 +180,11 @@ If the list includes the missing guests, check their `node` value. The agent onl
 
 ### `No Proxmox resources found for node`
 
-The node name that the agent is using doesn't match any node in Proxmox. Set `PROXMOX_NODE` to the exact name shown in Proxmox.
+The node name that the agent is using doesn't match any node in Proxmox.
+
+If `PROXMOX_NODE` is set, make sure it's the exact name shown in Proxmox. Otherwise, [check that the token has the `PVEAuditor` role](#missing-guests). Without it, the agent can't detect the node's name and uses its own hostname instead. After fixing the permissions, restart the agent so it can detect the name again.
+
+If the name is still wrong, set `PROXMOX_NODE`.
 
 ### `Cannot read Proxmox VM config`
 

@@ -126,7 +126,12 @@ Proxmox 默认使用自签名证书，因此除非设置 `PROXMOX_INSECURE_TLS=f
 
 ## 故障排除 {#troubleshooting}
 
-首先查看代理日志：
+如果 Beszel 显示以下消息之一，而不是客户机表格，请参阅相应部分：
+
+- **Unable to get Proxmox guests from ...**（无法从……获取 Proxmox 客户机）：请参阅 [`Proxmox API unavailable`](#proxmox-api-unavailable)。
+- **No guests found.**（未找到客户机。）：请参阅[客户机缺失](#missing-guests)。
+
+要了解更多信息，请查看代理日志：
 
 ```bash
 journalctl -u beszel-agent | grep -i proxmox
@@ -154,7 +159,9 @@ journalctl -u beszel-agent | grep -i proxmox
 
 ### 客户机缺失 {#missing-guests}
 
-如果日志显示 `Proxmox node CPU count unavailable`，则令牌很可能在 `/` 上没有 `PVEAuditor` 角色。Proxmox 会直接省略令牌无权访问的客户机，而不是返回错误。要查看令牌的权限，请在节点上运行：
+首先检查令牌的权限。Proxmox 会直接省略令牌无权访问的客户机，而不是返回错误，因此日志中可能没有任何相关消息。如果日志显示 `Proxmox node CPU count unavailable`，则令牌很可能在 `/` 上没有 `PVEAuditor` 角色。
+
+要查看令牌的权限，请在节点上运行：
 
 ```bash
 pveum user token permissions beszel@pve monitor
@@ -173,7 +180,11 @@ curl -k -H 'Authorization: PVEAPIToken=beszel@pve!monitor=<secret>' \
 
 ### `No Proxmox resources found for node` {#no-resources-found}
 
-代理使用的节点名称与 Proxmox 中的任何节点都不匹配。请将 `PROXMOX_NODE` 设置为 Proxmox 中显示的确切名称。
+代理使用的节点名称与 Proxmox 中的任何节点都不匹配。
+
+如果已设置 `PROXMOX_NODE`，请确保它与 Proxmox 中显示的名称完全一致。否则，请[检查令牌是否具有 `PVEAuditor` 角色](#missing-guests)。如果没有该角色，代理无法检测节点名称，而会改用自身的主机名。修复权限后，请重启代理，以便重新检测节点名称。
+
+如果名称仍然不正确，请设置 `PROXMOX_NODE`。
 
 ### `Cannot read Proxmox VM config` {#cannot-read-vm-config}
 
