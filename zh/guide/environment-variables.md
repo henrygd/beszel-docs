@@ -172,6 +172,10 @@
 | `NVML`                    | false  | 使用实验性 NVML 集成进行 GPU 监控。                                                          | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h    | 检查软件包更新的间隔时间。设置为 `0` 可禁用检查。请参阅[软件包更新](./package-updates)。         | 0.21.0 |
 | `PRIMARY_SENSOR`          | 未设置 | 在"所有系统"表格中显示的特定温度传感器。                                                     | - |
+| `PROXMOX_INSECURE_TLS` | true | 跳过 Proxmox VE API 的 TLS 证书验证。请参阅 [TLS 证书](./proxmox#tls)。 | 0.22.0 |
+| `PROXMOX_NODE` | 自动检测 | 要监控的 Proxmox VE 节点名称。请参阅 [Proxmox VE](./proxmox#configuration)。 | 0.22.0 |
+| `PROXMOX_TOKEN` | 未设置 | Proxmox VE API 令牌（`USER@REALM!TOKENID=SECRET`）。设置后启用 [Proxmox VE 监控](./proxmox)。 | 0.22.0 |
+| `PROXMOX_URL` | `https://localhost:8006` | Proxmox VE API 的 URL。请参阅 [Proxmox VE](./proxmox#configuration)。 | 0.22.0 |
 | `SENSORS`                 | 未设置 | 温度传感器的白名单或黑名单。                                                                 | - |
 | `SENSORS_TIMEOUT`         | 2s     | 用于自定义温度采集超时的持续时间。                                                           | 0.18.7 |
 | `SERVICE_PATTERNS`        | 未设置 | 要监控的 systemd 服务模式列表。                                                              | 0.18.5 |

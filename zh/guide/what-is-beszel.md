@@ -67,6 +67,7 @@ Beszel 由两个主要组件组成：**中心 (hub)** 和 **代理 (agent)**。
 - **GPU 使用率 / 功耗** - Nvidia, AMD, 和 Intel。
 - **电池电量** - 主机系统和部分外设。
 - **容器** - 所有正在运行的 Docker / Podman 容器的状态和指标。
+- **Proxmox VE** - 虚拟机和 LXC 容器的状态和指标。请参阅 [Proxmox VE](./proxmox)。
 - **S.M.A.R.T.** - 主机系统磁盘健康状况（包括 eMMC 磨损/寿命终止状态，以及可通过 sysfs 获取的 Linux mdraid 阵列健康状况）。
 - **ZFS** - 存储池容量、使用量、健康状态、I/O 吞吐量、清理状态以及按数据集的使用量。
 - **网络监控** - 从代理探测 ICMP、TCP、HTTP 和 DNS 的响应时间与丢包情况。请参阅[网络监控](./network-monitors)。
