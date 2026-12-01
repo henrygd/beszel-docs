@@ -176,6 +176,10 @@ Environment variables may optionally be prefixed with `BESZEL_AGENT_`.
 | `NVML`                    | false   | Use experimental NVML integration for GPU monitoring.                                                | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h     | Interval to check for package updates. `0` disables checks. See [Package Updates](./package-updates). | 0.21.0 |
 | `PRIMARY_SENSOR`          | unset   | Display specific temperature sensor in 'All Systems' table.                                          | - |
+| `PROXMOX_INSECURE_TLS`    | true    | Skip TLS certificate verification for the Proxmox VE API. See [TLS certificates](./proxmox#tls).     | 0.22.0 |
+| `PROXMOX_NODE`            | detected | Name of the Proxmox VE node to monitor. See [Proxmox VE](./proxmox#configuration).                  | 0.22.0 |
+| `PROXMOX_TOKEN`           | unset   | Proxmox VE API token (`USER@REALM!TOKENID=SECRET`). Enables [Proxmox VE monitoring](./proxmox).      | 0.22.0 |
+| `PROXMOX_URL`             | `https://localhost:8006` | URL of the Proxmox VE API. See [Proxmox VE](./proxmox#configuration).               | 0.22.0 |
 | `SENSORS`                 | unset   | Whitelist or blacklist temperature sensors.                                                          | - |
 | `SENSORS_TIMEOUT`         | 2s      | Duration to customize the temperature collection timeout.                                            | 0.18.7 |
 | `SERVICE_PATTERNS`        | unset   | List of systemd service patterns to monitor.                                                         | 0.18.5 |
