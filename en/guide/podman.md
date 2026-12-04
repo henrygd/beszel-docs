@@ -100,7 +100,7 @@ sudo systemctl restart beszel-agent.service
 Create a proxy socket that the `beszel` user can access:
 
 ```bash
-sudo groupadd podman-socket
+sudo groupadd podman-socket-proxy
 sudo usermod -aG podman-socket-proxy $USER
 sudo usermod -aG podman-socket-proxy beszel
 cat > ~/.config/systemd/user/podman-socket-proxy.service << 'EOF'
