@@ -52,6 +52,12 @@ podman run -d \
 
 <!--@include: ./parts/hub-docker-instructions.md-->
 
+## One-click deployment
+
+[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/beszel)
+
+The [Weeny Cloud guide](https://weeny.cloud/recipes/beszel) shows how to deploy a hub with private HTTPS and persistent data, then connect the first agent.
+
 ## Binary
 
 Beszel is written in pure Go and can be easily compiled (or cross-compiled) if a prebuilt binary isn't available.
