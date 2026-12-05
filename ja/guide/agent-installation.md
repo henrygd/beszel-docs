@@ -12,7 +12,7 @@
 - `TOKEN`: エージェント認証に使用 (`/settings/tokens` 参照)。
 - `HUB_URL`: アウトゴーイング WebSocket 接続に使用 (SSH 接続には不要)。
 
-> More information is available on the [Security](/guide/security) and [Environment Variables](/guide/environment-variables) pages.
+> 詳細は [Security](/guide/security) と [Environment Variables](/guide/environment-variables) ページを参照してください。
 
 ## Hubの使用
 
@@ -105,7 +105,7 @@ Beszel は純粋な Go で記述されており、事前にビルドされたバ
 
 ### 1. インストールスクリプト (Linux, FreeBSD)
 
-::: warning Root privileges required
+::: warning root 権限が必要
 スクリプトは `beszel` ユーザーを作成し、サービスを設定してエージェントを再起動後も稼働させます。エージェントプロセス自体は root で実行されません。
 :::
 
@@ -126,7 +126,7 @@ curl -sL https://get.beszel.dev -o /tmp/install-agent.sh && chmod +x /tmp/instal
 
 ### 2. 手動ダウンロードと開始 (Linux, FreeBSD, その他)
 
-::: details Click to expand/collapse
+::: details クリックで展開/折りたたみ
 
 #### バイナリ {#binary}のダウンロード
 
@@ -201,7 +201,7 @@ sudo systemctl start beszel-agent.service
 
 ### 3. 手動コンパイルと開始 (すべてのプラットフォーム)
 
-:::: details Click to expand/collapse
+:::: details クリックで展開/折りたたみ
 
 #### コンパイル
 
@@ -343,7 +343,7 @@ brew services start beszel-agent
 & iwr -useb https://get.beszel.dev -OutFile "$env:TEMP\install-agent.ps1"; & Powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-agent.ps1"
 ```
 
-> The script's source code is available [on GitHub](https://github.com/henrygd/beszel/blob/main/supplemental/scripts/install-agent.ps1).
+> スクリプトのソースコードは [GitHub](https://github.com/henrygd/beszel/blob/main/supplemental/scripts/install-agent.ps1) で入手可能です。
 
 コミュニティ製 GUI アプリケーション:
 
