@@ -52,6 +52,10 @@ podman run -d \
 
 <!--@include: ./parts/hub-docker-instructions.md-->
 
+### Weeny Cloud
+
+Use the [Weeny Cloud template](https://weeny.cloud/deploy/beszel) to run the hub with persistent data on your own VM. Follow the [setup guide](https://weeny.cloud/recipes/beszel) to connect your first agent.
+
 ## Binary
 
 Beszel is written in pure Go and can be easily compiled (or cross-compiled) if a prebuilt binary isn't available.
