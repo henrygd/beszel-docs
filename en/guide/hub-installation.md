@@ -52,11 +52,9 @@ podman run -d \
 
 <!--@include: ./parts/hub-docker-instructions.md-->
 
-## One-click deployment
+### Weeny Cloud
 
-[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/beszel)
-
-The [Weeny Cloud guide](https://weeny.cloud/recipes/beszel) shows how to deploy a hub with private HTTPS and persistent data, then connect the first agent.
+Use the [Weeny Cloud template](https://weeny.cloud/deploy/beszel) to run the hub with persistent data on your own VM. Follow the [setup guide](https://weeny.cloud/recipes/beszel) to connect your first agent.
 
 ## Binary
 
