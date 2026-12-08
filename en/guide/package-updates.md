@@ -99,3 +99,15 @@ sudo systemd-run --pipe --wait -p User=beszel -p ProtectSystem=strict -p Protect
 ```
 
 Exit code `100` means updates are available and `0` means none are. Any other exit code is an error, and the output explains it.
+
+### CloudLinux
+
+On CloudLinux, the TuxCare ELS repositories use a licence token that only root can read. Because of this, `dnf check-update` fails for the `beszel` user and no updates are shown. To make dnf skip repositories it cannot read, change the existing line in `/etc/dnf/dnf.conf` to:
+
+```ini
+skip_if_unavailable=True
+```
+
+Edit the existing `skip_if_unavailable=False` line instead of adding a new one, or the old line will override the change. Don't change the permissions on the token file. Updates from the skipped repositories won't be counted.
+
+Restart the agent afterwards with `systemctl restart beszel-agent`.
