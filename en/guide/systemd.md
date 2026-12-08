@@ -169,6 +169,21 @@ Enabling cgroup memory accounting is very simple. Instructions can be found in [
 
 https://akashrajpurohit.com/blog/resolving-missing-memory-stats-in-docker-stats-on-raspberry-pi/
 
+### CloudLinux (CageFS)
+
+CageFS blocks every non-root user from reaching systemd over D-Bus, including the `beszel` user. To allow only the agent, create `/etc/dbus-1/system.d/beszel-agent.conf`:
+
+```xml
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <policy user="beszel">
+    <allow send_destination="org.freedesktop.systemd1"/>
+  </policy>
+</busconfig>
+```
+
+D-Bus loads the file automatically, and other users stay blocked. Restart the agent afterwards with `systemctl restart beszel-agent`.
+
 ### Common Errors
 
 Common error messages and solutions:

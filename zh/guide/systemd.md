@@ -169,6 +169,21 @@ SupplementaryGroups=
 
 https://akashrajpurohit.com/blog/resolving-missing-memory-stats-in-docker-stats-on-raspberry-pi/
 
+### CloudLinux (CageFS) { #cloudlinux-cagefs }
+
+CageFS 会阻止所有非 root 用户通过 D-Bus 访问 systemd，`beszel` 用户也不例外。如果只允许代理访问，请创建 `/etc/dbus-1/system.d/beszel-agent.conf`：
+
+```xml
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <policy user="beszel">
+    <allow send_destination="org.freedesktop.systemd1"/>
+  </policy>
+</busconfig>
+```
+
+D-Bus 会自动加载该文件，其他用户仍会被阻止。完成后使用 `systemctl restart beszel-agent` 重启代理。
+
 ### 常见错误
 
 常见错误消息和解决方案：
