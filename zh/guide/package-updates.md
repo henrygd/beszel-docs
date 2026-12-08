@@ -99,3 +99,15 @@ sudo systemd-run --pipe --wait -p User=beszel -p ProtectSystem=strict -p Protect
 ```
 
 退出码 `100` 表示有可用更新，`0` 表示没有更新。其他任何退出码都表示出错，输出内容会说明原因。
+
+### CloudLinux {#cloudlinux}
+
+在 CloudLinux 上，TuxCare ELS 软件源使用的许可证令牌只有 root 可以读取。因此 `dnf check-update` 对 `beszel` 用户会失败，也就不会显示任何更新。要让 dnf 跳过无法读取的软件源，请将 `/etc/dnf/dnf.conf` 中已有的这一行改为：
+
+```ini
+skip_if_unavailable=True
+```
+
+请修改已有的 `skip_if_unavailable=False` 行，而不是新增一行，否则旧的那一行会覆盖这项更改。不要修改令牌文件的权限。被跳过的软件源中的更新不会计入。
+
+完成后使用 `systemctl restart beszel-agent` 重启代理。
