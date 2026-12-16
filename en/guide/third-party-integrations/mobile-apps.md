@@ -71,12 +71,33 @@ Unofficial mobile clients for Beszel are maintained by third parties. You need a
 **iOS:** Build from source via Xcode 16.0+ (open `HomelabSwift/Homelab.xcodeproj`).
 **Android:** Download the APK from [Releases](https://github.com/JohnnWi/homelab-project/releases) or build via Android Studio.
 
+## Beszel Monitor (Android)
+
+**Beszel Monitor** is a native Android client for Beszel (Kotlin + Jetpack Compose), free and open source (GPL-3.0).
+
+- **GitHub:** [MatthieuTinnes/BeszelServerMonitor](https://github.com/MatthieuTinnes/BeszelServerMonitor)
+
+### Features
+
+- **Dashboard** — All systems at a glance, sorted by urgency.
+- **System stats** — Charts for CPU, memory, disks, network, temperatures, GPU, and more.
+- **Containers** — Docker and Podman containers with logs and details.
+- **Disks & services** — S.M.A.R.T. health and systemd services.
+- **Alerts & notifications** — View and edit alert rules, get notified when a system goes down.
+- **Privacy** — Talks only to your hub, with optional biometric sign-in.
+- **Localization** — English and French.
+
+### Installation
+
+**Android (8.0+):** Download the signed APK from [Releases](https://github.com/MatthieuTinnes/BeszelServerMonitor/releases), or add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) to get updates.
+
 ## Summary
 
 | App               | Platform     | Source / Store                                                                                                         |
 | ----------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | Beszel Companion  | iOS          | [App Store](https://apps.apple.com/us/app/beszel/id6747600765) · [GitHub](https://github.com/Loriage/Beszel-Swift-App) |
 | Beszel Mobile     | Android, iOS | [GitHub](https://github.com/bayroqdor/beszel-android) (APK / IPA in Releases)                                          |
+| Beszel Monitor    | Android      | [GitHub](https://github.com/MatthieuTinnes/BeszelServerMonitor) (APK in Releases / Obtainium)                          |
 | Homelab Dashboard | Android, iOS | [GitHub](https://github.com/JohnnWi/homelab-project) (APK / build from source)                                         |
 
 These projects are not affiliated with the official Beszel project. For issues and feature requests, use the respective GitHub repositories.
