@@ -154,6 +154,7 @@ Environment variables may optionally be prefixed with `BESZEL_AGENT_`.
 | `DISK_USAGE_CACHE`        | unset   | Provide a duration like `5m` or `1h` to cache usage of extra disks and avoid waking them to recheck. | 0.17.0 |
 | `DOCKER_HOST`             | unset   | Overrides the Docker host (docker.sock).                                                             | - |
 | `DOCKER_IMAGE_CHECK`      | true    | Check container images for available updates. Set to `false` to disable registry requests.           | - |
+| `DOCKER_STOPPED_CONTAINERS` | false | Also report stopped, exited, and paused containers. See [`DOCKER_STOPPED_CONTAINERS`](#docker-stopped-containers). | 0.22.0 |
 | `DOCKER_TIMEOUT`          | `2100ms`| Overrides the Docker API call timeout. Accepts Go duration format (e.g. `5s`, `2100ms`).            | - |
 | `EXCLUDE_CONTAINERS`      | unset   | Exclude containers from being monitored.                                                             | 0.15.3 |
 | `EXCLUDE_SMART`           | unset   | Exclude S.M.A.R.T. devices from being monitored.                                                     | 0.16.0 |
@@ -266,6 +267,16 @@ You may also set this to an empty string (`DOCKER_HOST=""`) to completely disabl
 ### `DOCKER_IMAGE_CHECK`
 
 The agent periodically queries container image registries to check whether newer images are available. Set `DOCKER_IMAGE_CHECK=false` to disable these checks and prevent the associated outbound registry requests. Image update checks are enabled by default.
+
+### `DOCKER_STOPPED_CONTAINERS` {#docker-stopped-containers}
+
+Set `DOCKER_STOPPED_CONTAINERS=true` to also report containers that are not running (exited, created, paused, or restarting). They appear in the containers table with their status, and containers that exited with an error or keep restarting are counted as issues in the systems table. Stopped containers have no resource usage, so they are not added to the charts.
+
+This is disabled by default because hosts with many exited containers, such as CI runners, would send and store an entry for each one.
+
+::: warning Requires hub 0.22.0 or newer
+Older hubs don't recognize stopped containers and show them in the charts as empty series.
+:::
 
 ### `DOCKER_TIMEOUT`
 

@@ -150,6 +150,7 @@
 | `DISK_USAGE_CACHE`        | 未设置 | 提供类似 `5m` 或 `1h` 的持续时间来缓存额外磁盘的使用情况，避免唤醒它们进行重新检查。         | 0.17.0 |
 | `DOCKER_HOST`             | 未设置 | 覆盖 Docker 主机 (docker.sock)。                                                             | - |
 | `DOCKER_IMAGE_CHECK`      | true   | 检查容器镜像是否有可用更新。设置为 `false` 可禁用镜像仓库请求。                              | - |
+| `DOCKER_STOPPED_CONTAINERS` | false | 同时报告已停止、已退出和已暂停的容器。参见 [`DOCKER_STOPPED_CONTAINERS`](#docker-stopped-containers)。 | 0.22.0 |
 | `DOCKER_TIMEOUT`          | `2100ms`| 覆盖 Docker API 调用超时。接受 Go 时长格式（如 `5s`、`2100ms`）。                     | - |
 | `EXCLUDE_CONTAINERS`      | 未设置 | 排除容器不被监控。                                                                           | 0.15.3 |
 | `EXCLUDE_SMART`           | 未设置 | 排除 S.M.A.R.T. 设备不被监控。                                                               | 0.16.0 |
@@ -262,6 +263,16 @@ Docker 套接字代理通过过滤 API 请求，提供了比直接连接 `docker
 ### `DOCKER_IMAGE_CHECK`
 
 代理会定期查询容器镜像仓库，以检查是否有较新的镜像可用。设置 `DOCKER_IMAGE_CHECK=false` 可禁用这些检查，并阻止相关的出站镜像仓库请求。默认启用镜像更新检查。
+
+### `DOCKER_STOPPED_CONTAINERS` {#docker-stopped-containers}
+
+设置 `DOCKER_STOPPED_CONTAINERS=true` 后，代理还会报告未运行的容器（已退出、已创建、已暂停或正在重启）。这些容器会连同其状态显示在容器表中，以错误退出或反复重启的容器会在系统表中计为问题。已停止的容器没有资源使用数据，因此不会添加到图表中。
+
+此功能默认禁用，因为存在大量已退出容器的主机（例如 CI 运行器）会为每个容器发送并存储一条记录。
+
+::: warning 需要 Hub 0.22.0 或更高版本
+旧版 Hub 无法识别已停止的容器，会在图表中将其显示为空数据系列。
+:::
 
 ### `DOCKER_TIMEOUT`
 
