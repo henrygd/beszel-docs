@@ -16,6 +16,8 @@ Admins have access to additional links in the Hub, such as backups, SMTP setting
 
 Users can create their own systems and alerts. Links to PocketBase settings are not shown in the hub.
 
+Users can also edit and delete systems shared with them, and view their agent tokens. Use the read-only role for view-only access.
+
 ### Read only
 
 Read-only users cannot create systems but can view any system shared with them by an admin and create alerts.
