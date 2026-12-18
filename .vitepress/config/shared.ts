@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { search as zhSearch } from './zh'
+import { search as jaSearch } from './ja'
 
 // https://vitepress.dev/reference/site-config
 export const shared = defineConfig({
@@ -27,6 +28,7 @@ export const shared = defineConfig({
 			options: {
 				locales: {
 					...zhSearch,
+					...jaSearch,
 				},
 			},
 		},
