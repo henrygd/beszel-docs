@@ -73,12 +73,33 @@ Beszel 的非官方移动端客户端由第三方维护。使用前需要有一�
 **iOS：** 通过 Xcode 16.0+ 从源码构建（打开 `HomelabSwift/Homelab.xcodeproj`）。
 **Android：** 从 [发布页](https://github.com/JohnnWi/homelab-project/releases) 下载 APK 或通过 Android Studio 构建。
 
+## Beszel Monitor（Android）
+
+**Beszel Monitor** 是 Beszel 的原生 Android 客户端（Kotlin + Jetpack Compose），免费开源（GPL-3.0）。
+
+- **GitHub：** [MatthieuTinnes/BeszelServerMonitor](https://github.com/MatthieuTinnes/BeszelServerMonitor)
+
+### 功能特点
+
+- **仪表盘** — 一览所有系统，按紧急程度排序。
+- **系统统计** — CPU、内存、磁盘、网络、温度、GPU 等图表。
+- **容器** — Docker 与 Podman 容器，包括日志和详情。
+- **磁盘与服务** — S.M.A.R.T. 健康状态和 systemd 服务。
+- **警报与通知** — 查看和编辑警报规则，在系统离线时接收通知。
+- **隐私** — 仅与您的 hub 通信，支持可选的生物识别登录。
+- **本地化** — 英语和法语。
+
+### 安装
+
+**Android（8.0+）：** 从[发布页](https://github.com/MatthieuTinnes/BeszelServerMonitor/releases)下载已签名的 APK，或将仓库添加到 [Obtainium](https://github.com/ImranR98/Obtainium) 以获取更新。
+
 ## 汇总
 
 | 应用              | 平台         | 来源 / 商店                                                               |
 | ---------------- | ------------ | ------------------------------------------------------------------------- |
 | Beszel Companion | iOS          | [App Store](https://apps.apple.com/us/app/beszel/id6747600765) · [GitHub](https://github.com/Loriage/Beszel-Swift-App) |
 | Beszel Mobile    | Android、iOS | [GitHub](https://github.com/bayroqdor/beszel-android)（发布页中的 APK / IPA） |
+| Beszel Monitor   | Android      | [GitHub](https://github.com/MatthieuTinnes/BeszelServerMonitor)（发布页中的 APK / Obtainium） |
 | Homelab Dashboard | Android、iOS | [GitHub](https://github.com/JohnnWi/homelab-project)（APK / 从源码构建） |
 
 以上项目与 Beszel 官方项目无隶属关系。问题反馈与功能建议请前往各自 GitHub 仓库。
