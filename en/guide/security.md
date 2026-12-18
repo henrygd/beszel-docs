@@ -24,6 +24,10 @@ We use a mutual authentication handshake that ensures both parties are trusted b
 
 3. **Fingerprint authentication:** After verifying the hub, the agent responds by sending its `fingerprint`. This fingerprint is a secure hash of unique identifiers, locking the agent's registration to the machine it's running on. The hub verifies the received fingerprint matches the one stored for the system. If they match, the connection is authorized.
 
+### Universal tokens
+
+The universal token is stored on each system it registers, so other users with write access to those systems can see it. With `SHARE_ALL_SYSTEMS=true`, that includes every user except read-only users. Anyone with the token can register new systems under your account while it's active. Leave it off when you aren't adding systems. The default ephemeral mode expires after an hour.
+
 ## Reporting a vulnerability
 
 If you find a vulnerability in the latest version, please [submit a private advisory](https://github.com/henrygd/beszel/security/advisories/new).
