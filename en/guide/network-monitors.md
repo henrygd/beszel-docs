@@ -71,6 +71,18 @@ CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_ADMIN CAP_NET_RAW
 
 Reload systemd and restart the agent after editing the service file.
 
+### OpenWrt
+
+The install script runs the agent as the unprivileged `beszel` user. OpenWrt does not allow unprivileged ICMP sockets by default, so ICMP monitors fail with "permission denied". Allow the `beszel` group to send pings, then restart the agent:
+
+```sh
+echo "net.ipv4.ping_group_range = $(id -g beszel) $(id -g beszel)" > /etc/sysctl.d/99-beszel-ping.conf
+sysctl -p /etc/sysctl.d/99-beszel-ping.conf
+/etc/init.d/beszel-agent restart
+```
+
+The setting is applied again at boot. Delete the file if you uninstall the agent.
+
 ::: tip
 Set the agent's `LOG_LEVEL` to `debug` to see which ICMP method was chosen.
 :::
