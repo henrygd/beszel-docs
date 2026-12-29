@@ -32,8 +32,12 @@ pb.authStore.save(process.env.BESZEL_API_KEY)
 
 To revoke your keys, click **Revoke all API keys** on the same page. This invalidates every API key you have created and signs you out of other devices. Changing your password has the same effect.
 
+API keys are also used to connect AI assistants to the [MCP server](mcp).
+
 ::: tip Use a dedicated user
 A key has the same access as the user who created it. For integrations, consider creating a separate user with only the access it needs, such as a read-only user that is [added only to specific systems](user-accounts#sharing-systems-with-multiple-users), and create the key while logged in as that user.
+
+If [`SHARE_ALL_SYSTEMS`](environment-variables#share-all-systems) is enabled, the user can access every system regardless of which ones it is added to. The read-only role still prevents it from changing them.
 :::
 
 On older hub versions, create a token in the PocketBase dashboard (`/_/`) instead. Open the user's record in the `users` collection and choose **Impersonate** from the record's menu.
@@ -105,6 +109,8 @@ To pause a system, set its `status` to `paused`. The hub stops collecting metric
 
 This requires a user that has access to the system and doesn't have the read-only role.
 
+System names aren't required to be unique, and the example uses the first match. If several systems share a name, use the system ID directly.
+
 ::: code-group
 
 ```bash [curl]
@@ -115,7 +121,8 @@ SYSTEM_NAME="example"
 SYSTEM_ID=$(curl -s -G "$HUB_URL/api/collections/systems/records" \
   -H "Authorization: $BESZEL_API_KEY" \
   --data-urlencode "filter=name = '$SYSTEM_NAME'" \
-  --data-urlencode "fields=id" | jq -r '.items[0].id')
+  --data-urlencode "fields=id" | jq -r '.items[0].id // empty')
+: "${SYSTEM_ID:?system not found}"
 
 # pause monitoring
 curl -X PATCH "$HUB_URL/api/collections/systems/records/$SYSTEM_ID" \
