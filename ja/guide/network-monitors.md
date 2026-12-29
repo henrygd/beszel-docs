@@ -70,6 +70,18 @@ CapabilityBoundingSet=CAP_SYS_RAW ACAP_SYS_ADMIN CAP_NET_RAW
 
 systemd をリロードし、エージェントを再起動してください。
 
+### OpenWrt
+
+インストールスクリプトは、エージェントを非特権ユーザー `beszel` として実行します。OpenWrt はデフォルトで非特権の ICMP ソケットを許可していないため、ICMP モニターは "permission denied" で失敗します。`beszel` グループに ping の送信を許可してから、エージェントを再起動してください。
+
+```sh
+echo "net.ipv4.ping_group_range = $(id -g beszel) $(id -g beszel)" >> /etc/sysctl.conf
+sysctl -p /etc/sysctl.conf
+/etc/init.d/beszel-agent restart
+```
+
+この設定は起動時に再適用され、ファームウェアのアップグレード後も保持されます。エージェントをアンインストールする場合は、`/etc/sysctl.conf` からこの行を削除してください。
+
 ::: tip
 エージェントの `LOG_LEVEL` を `debug` に設定すると、使用された ICMP 方法が表示されます。
 :::
