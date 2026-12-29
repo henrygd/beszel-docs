@@ -4,7 +4,7 @@ BeszelはPocketBaseを使用してユーザー管理を行っています。**�
 
 両方のアカウントは設定時に最初のユーザー用に作成されます。ただし、これらは別々のコレクションに保存されます。`user`アカウントのメールやパスワードを更新しても、`superuser`の認証情報は更新されず、その逆も同様です。
 
-## ユーザーロール
+## ユーザーロール {#user-roles}
 
 ### 管理者
 
@@ -50,7 +50,7 @@ docker exec beszel /beszel superuser --help
 ./beszel superuser --help
 ```
 
-## 複数ユーザーとのシステム共有
+## 複数ユーザーとのシステム共有 {#sharing-systems-with-multiple-users}
 
 システムを他のユーザーと共有するには、PocketBaseのシステムレコードにユーザーを追加します。
 1.	システムコレクションへ移動（`/_/#/collections?collection=systems`）

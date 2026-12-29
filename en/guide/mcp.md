@@ -35,6 +35,8 @@ Assistants sign in with an API key. Each user creates their own key in the web U
 - The key is shown only once. Copy it into your MCP client right away.
 - **Revoke all API keys** invalidates every key you have created and signs you out of other devices. Changing your password has the same effect.
 
+The same keys work with the [REST API](./rest-api#api-keys), which also covers using a dedicated user to limit what a key can access.
+
 ## Connect a client {#connect}
 
 Clients connect over the streamable HTTP transport and send the key in the `Authorization` header as `Bearer <key>`. Replace the URL and `YOUR_API_KEY` in the examples below with your own.

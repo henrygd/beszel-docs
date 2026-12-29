@@ -33,7 +33,9 @@ BESZEL_HUB_MCP=true ./beszel serve
 - 密钥拥有与您的账户相同的访问权限，因此助手能看到的系统与您在 Web UI 中看到的相同。
 - 可选择 1 天到 1 年的过期时间，或永不过期。建议使用会过期的密钥。
 - 密钥只显示一次。请立即将其复制到您的 MCP 客户端中。
-- **撤销所有 API 密钥** 会使您创建的所有密钥失效，并使您在其他设备上退出登录。更改密码具有相同的效果。
+- **吊销所有 API 密钥** 会使您创建的所有密钥失效，并使您在其他设备上退出登录。更改密码具有相同的效果。
+
+同样的密钥也可用于 [REST API](./rest-api#api-密钥)，该页面还介绍了如何使用专用用户来限制密钥的访问范围。
 
 ## 连接客户端 {#connect}
 
@@ -145,7 +147,7 @@ claude mcp add --transport http beszel https://beszel.example.com/mcp \
 
 **404 Not Found**：MCP 服务器未启用。请设置 `BESZEL_HUB_MCP=true` 并重启 Hub。
 
-**401 Unauthorized**：密钥缺失、无效、已过期或已被撤销。请在 **设置 > API 密钥** 中创建新密钥，并检查客户端是否以 `Authorization: Bearer <key>` 的形式发送它。
+**401 Unauthorized**：密钥缺失、无效、已过期或已被吊销。请在 **设置 > API 密钥** 中创建新密钥，并检查客户端是否以 `Authorization: Bearer <key>` 的形式发送它。
 
 **反向代理问题**：请确保代理将请求转发到 `/mcp`，包括 `Authorization` 标头。
 
