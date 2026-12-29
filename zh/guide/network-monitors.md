@@ -70,6 +70,18 @@ CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_ADMIN CAP_NET_RAW
 
 编辑服务文件后，请重新加载 systemd 并重启代理。
 
+### OpenWrt
+
+安装脚本会以非特权的 `beszel` 用户运行代理。OpenWrt 默认不允许非特权 ICMP 套接字，因此 ICMP 监控会因 "permission denied" 而失败。请允许 `beszel` 组发送 ping，然后重启代理：
+
+```sh
+echo "net.ipv4.ping_group_range = $(id -g beszel) $(id -g beszel)" >> /etc/sysctl.conf
+sysctl -p /etc/sysctl.conf
+/etc/init.d/beszel-agent restart
+```
+
+该设置会在启动时重新应用，并在固件升级后保留。如果卸载代理，请从 `/etc/sysctl.conf` 中删除该行。
+
 ::: tip
 将代理的 `LOG_LEVEL` 设置为 `debug`，可以查看选择了哪种 ICMP 方式。
 :::
