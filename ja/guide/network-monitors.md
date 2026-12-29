@@ -64,8 +64,8 @@ CapabilityBoundingSet=CAP_NET_RAW
 既に `SMART` データ用に設定している場合は、重複して記載せずに同一行にまとめてください。
 
 ```ini
-AmbientCapabilities=CAP_SYS_RAW ACAP_SYS_ADMIN CAP_NET_RAW
-CapabilityBoundingSet=CAP_SYS_RAW ACAP_SYS_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_SYS_RAWIO CAP_SYS_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_ADMIN CAP_NET_RAW
 ```
 
 systemd をリロードし、エージェントを再起動してください。
@@ -97,5 +97,3 @@ sysctl -p /etc/sysctl.conf
 少なくとも1つの通知チャネルが設定されている場合、**Network Monitor Loss** アラートが通知されます。モニターの過去1時間のパケットロスが設定した閾値（デフォルト 5%）を超えるとトリガーされ、閾値以下に戻るか解除されるまで継続します。
 
 各モニターは個別に追跡されます。アラートは少なくとも3回のプローブが必要で、モニターを削除または一時停止すると通知は行われません。
-
-[Back to top]
