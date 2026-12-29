@@ -8,6 +8,7 @@
 
 | 名称                    | 默认值 | 描述                                                                                                                             |
 | ----------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENT_LISTEN`          | 未设置 | 额外监听器的端口或 `host:port`，该监听器仅提供代理连接端点。参见[下文](#agent-listen)。                                           |
 | `APP_URL`               | 未设置 | 中心的 URL，用于电子邮件和通知中的链接。如果 [从子路径提供服务](./reverse-proxy)，则必须设置。                                   |
 | `AUTO_LOGIN`            | 未设置 | 自动认证的用户邮箱。                                                                                                             |
 | `CHECK_UPDATES`         | false  | 允许中心检查更新并显示通知。                                                                                                     |
@@ -18,6 +19,7 @@
 | `HEARTBEAT_INTERVAL`    | `60`   | 心跳 ping 之间的间隔秒数。若未设置 `HEARTBEAT_URL` 则无效。                                                                     |
 | `HEARTBEAT_METHOD`      | `POST` | 心跳 ping 使用的 HTTP 方法。有效值：`GET`、`POST`、`HEAD`。                                                                     |
 | `HEARTBEAT_URL`         | 未设置 | 定期 ping 的外部 URL。启用[心跳监控](#heartbeat-monitoring)。为空时禁用此功能。                                                  |
+| `MCP`                   | false  | 在 `/mcp` 启用供 AI 助手使用的 [MCP 服务器](./mcp)。                                                                              |
 | `MFA_OTP`               | false  | 为用户和/或超级用户启用 OTP 认证。                                                                                               |
 | `OAUTH_DEFAULT_USER_ROLE` | `user` | 通过 OAuth2 / OIDC 新建用户时分配的角色。有效值：`user`、`readonly`。 |
 | `OAUTH_DISABLE_POPUP`   | false  | 禁用 OAuth2 弹出窗口。适用于反向代理或嵌入式浏览器环境中使用 OAuth 的场景。                                                      |
@@ -28,6 +30,16 @@
 | `USER_CREATION`         | false  | 启用 OAuth2 / OIDC 的自动用户创建。                                                                                              |
 | `USER_EMAIL`            | 未设置 | 使用此邮箱创建第一个用户，该用户将被分配管理员角色（仅限新安装）。                                                               |
 | `USER_PASSWORD`         | 未设置 | 使用此密码创建第一个用户。                                                                                                       |
+
+### `AGENT_LISTEN`
+
+默认情况下，代理连接到与 Web 界面相同的端口。设置 `AGENT_LISTEN` 后，中心会额外监听一个单独的端口，该端口仅提供代理 WebSocket 端点（`/api/beszel/agent-connect`）。其他所有路径均返回 404，因此无法通过此端口访问 Web 界面和 API。代理的认证方式（令牌、指纹、SSH 密钥）与主端口相同。
+
+该值可以是端口（`AGENT_LISTEN=8091`，监听所有网络接口）或 `host:port`（`AGENT_LISTEN=127.0.0.1:8091`、`AGENT_LISTEN=[::1]:8091`）。如果值无效或端口无法绑定，中心将在启动时退出。
+
+当 Web 界面位于负责身份验证的反向代理之后（例如配合 `TRUSTED_AUTH_HEADER`），且您不想暴露主端口时，此选项非常有用。使用 `--http=127.0.0.1:8090` 将主端口绑定到本地（或通过防火墙限制），经由代理访问，并将代理的 `HUB_URL` 指向代理端口，例如 `HUB_URL=http://hub.example.com:8091`。
+
+在 Docker 中运行时，请记得发布代理端口（`8091:8091`）。
 
 ### `AUTO_LOGIN`
 
@@ -138,6 +150,7 @@
 | `DISK_USAGE_CACHE`        | 未设置 | 提供类似 `5m` 或 `1h` 的持续时间来缓存额外磁盘的使用情况，避免唤醒它们进行重新检查。         | 0.17.0 |
 | `DOCKER_HOST`             | 未设置 | 覆盖 Docker 主机 (docker.sock)。                                                             | - |
 | `DOCKER_IMAGE_CHECK`      | true   | 检查容器镜像是否有可用更新。设置为 `false` 可禁用镜像仓库请求。                              | - |
+| `DOCKER_STOPPED_CONTAINERS` | false | 同时报告已停止、已退出和已暂停的容器。参见 [`DOCKER_STOPPED_CONTAINERS`](#docker-stopped-containers)。 | 0.22.0 |
 | `DOCKER_TIMEOUT`          | `2100ms`| 覆盖 Docker API 调用超时。接受 Go 时长格式（如 `5s`、`2100ms`）。                     | - |
 | `EXCLUDE_CONTAINERS`      | 未设置 | 排除容器不被监控。                                                                           | 0.15.3 |
 | `EXCLUDE_SMART`           | 未设置 | 排除 S.M.A.R.T. 设备不被监控。                                                               | 0.16.0 |
@@ -160,6 +173,10 @@
 | `NVML`                    | false  | 未设置 `GPU_COLLECTOR` 时，使用 NVML 监控 NVIDIA GPU。                                      | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h    | 检查软件包更新的间隔时间。设置为 `0` 可禁用检查。请参阅[软件包更新](./package-updates)。         | 0.21.0 |
 | `PRIMARY_SENSOR`          | 未设置 | 在"所有系统"表格中显示的特定温度传感器。                                                     | - |
+| `PROXMOX_INSECURE_TLS` | true | 跳过 Proxmox VE API 的 TLS 证书验证。请参阅 [TLS 证书](./proxmox#tls)。 | 0.22.0 |
+| `PROXMOX_NODE` | 自动检测 | 要监控的 Proxmox VE 节点名称。请参阅 [Proxmox VE](./proxmox#configuration)。 | 0.22.0 |
+| `PROXMOX_TOKEN` | 未设置 | Proxmox VE API 令牌（`USER@REALM!TOKENID=SECRET`）。设置后启用 [Proxmox VE 监控](./proxmox)。 | 0.22.0 |
+| `PROXMOX_URL` | `https://localhost:8006` | Proxmox VE API 的 URL。请参阅 [Proxmox VE](./proxmox#configuration)。 | 0.22.0 |
 | `SENSORS`                 | 未设置 | 温度传感器的白名单或黑名单。                                                                 | - |
 | `SENSORS_TIMEOUT`         | 2s     | 用于自定义温度采集超时的持续时间。                                                           | 0.18.7 |
 | `SERVICE_PATTERNS`        | 未设置 | 要监控的 systemd 服务模式列表。                                                              | 0.18.5 |
@@ -246,6 +263,16 @@ Docker 套接字代理通过过滤 API 请求，提供了比直接连接 `docker
 ### `DOCKER_IMAGE_CHECK`
 
 代理会定期查询容器镜像仓库，以检查是否有较新的镜像可用。设置 `DOCKER_IMAGE_CHECK=false` 可禁用这些检查，并阻止相关的出站镜像仓库请求。默认启用镜像更新检查。
+
+### `DOCKER_STOPPED_CONTAINERS` {#docker-stopped-containers}
+
+设置 `DOCKER_STOPPED_CONTAINERS=true` 后，代理还会报告未运行的容器（已退出、已创建、已暂停或正在重启）。这些容器会连同其状态显示在容器表中，以错误退出或反复重启的容器会在系统表中计为问题。已停止的容器没有资源使用数据，因此不会添加到图表中。
+
+此功能默认禁用，因为存在大量已退出容器的主机（例如 CI 运行器）会为每个容器发送并存储一条记录。
+
+::: warning 需要 Hub 0.22.0 或更高版本
+旧版 Hub 无法识别已停止的容器，会在图表中将其显示为空数据系列。
+:::
 
 ### `DOCKER_TIMEOUT`
 

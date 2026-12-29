@@ -75,6 +75,7 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
 				{ text: "GPU Monitoring", link: "gpu" },
 				{ text: "Healthchecks", link: "healthchecks" },
 				{ text: "Heartbeat Monitoring", link: "heartbeat" },
+				{ text: "MCP Server", link: "mcp" },
 				{ text: "Network Monitoring", link: "network-monitors" },
 				{
 					text: "Notifications",
@@ -110,6 +111,7 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
 				{ text: "OAuth / OIDC", link: "oauth" },
 				{ text: "Package Updates", link: "package-updates" },
 				{ text: "Podman Monitoring", link: "podman" },
+				{ text: "Proxmox VE", link: "proxmox" },
 				{ text: "REST API", link: "rest-api" },
 				{ text: "Reverse Proxy", link: "reverse-proxy" },
 				{ text: "S.M.A.R.T. Data", link: "smart-data" },

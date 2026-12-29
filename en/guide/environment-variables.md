@@ -8,6 +8,7 @@ Environment variables may optionally be prefixed with `BESZEL_HUB_`.
 
 | Name                    | Default | Description                                                                                                                                 |
 | ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENT_LISTEN`          | unset   | Port or `host:port` for an additional listener that only serves the agent connection endpoint. See [below](#agent-listen).                  |
 | `APP_URL`               | unset   | URL of the hub, used for links in emails and notifications. Must set if [serving at a subpath](./reverse-proxy).                            |
 | `AUTO_LOGIN`            | unset   | Email address of a user to automatically authenticate.                                                                                      |
 | `CHECK_UPDATES`         | false   | Allow the hub to check for updates and show a notification.                                                                                 |
@@ -18,6 +19,7 @@ Environment variables may optionally be prefixed with `BESZEL_HUB_`.
 | `HEARTBEAT_INTERVAL`    | `60`    | Seconds between heartbeat pings. Has no effect if `HEARTBEAT_URL` is unset.                                                                 |
 | `HEARTBEAT_METHOD`      | `POST`  | HTTP method for heartbeat pings. Valid values: `GET`, `POST`, `HEAD`.                                                                        |
 | `HEARTBEAT_URL`         | unset   | External URL to ping periodically. Enables [heartbeat monitoring](#heartbeat-monitoring). Feature is disabled if empty.                      |
+| `MCP`                   | false   | Enables the [MCP server](./mcp) at `/mcp` for AI assistants.                                                                                 |
 | `MFA_OTP`               | false   | Enables OTP authentication for users and/or superusers.                                                                                     |
 | `OAUTH_DEFAULT_USER_ROLE` | `user` | Role assigned to new users created through OAuth2 / OIDC. Valid values: `user`, `readonly`. |
 | `OAUTH_DISABLE_POPUP`   | false   | Disables the OAuth2 popup window. Useful when OAuth is used behind a reverse proxy or in embedded browser environments.                      |
@@ -28,6 +30,16 @@ Environment variables may optionally be prefixed with `BESZEL_HUB_`.
 | `USER_CREATION`         | false   | Enables automatic user creation for OAuth2 / OIDC.                                                                                          |
 | `USER_EMAIL`            | unset   | Create first user with this email. The user is given the admin role (new installs only).                                                 |
 | `USER_PASSWORD`         | unset   | Create first user with this password.                                                                                                       |
+
+### `AGENT_LISTEN`
+
+By default agents connect to the same port as the web UI. Set `AGENT_LISTEN` to have the hub also listen on a separate port that serves only the agent WebSocket endpoint (`/api/beszel/agent-connect`). Every other path returns 404, so the web UI and API are not reachable through this port. Authentication of agents (token, fingerprint, SSH key) is the same as on the main port.
+
+The value is a port (`AGENT_LISTEN=8091`, listens on all interfaces) or a `host:port` pair (`AGENT_LISTEN=127.0.0.1:8091`, `AGENT_LISTEN=[::1]:8091`). The hub exits at startup if the value is invalid or the port can't be bound.
+
+This is useful when the web UI is behind a reverse proxy that handles authentication (for example with `TRUSTED_AUTH_HEADER`) and you don't want to expose the main port. Bind the main port to localhost with `--http=127.0.0.1:8090` (or restrict it with a firewall), reach it through your proxy, and point agents' `HUB_URL` at the agent port, e.g. `HUB_URL=http://hub.example.com:8091`.
+
+When running in Docker, remember to publish the agent port (`8091:8091`).
 
 ### `AUTO_LOGIN`
 
@@ -142,6 +154,7 @@ Environment variables may optionally be prefixed with `BESZEL_AGENT_`.
 | `DISK_USAGE_CACHE`        | unset   | Provide a duration like `5m` or `1h` to cache usage of extra disks and avoid waking them to recheck. | 0.17.0 |
 | `DOCKER_HOST`             | unset   | Overrides the Docker host (docker.sock).                                                             | - |
 | `DOCKER_IMAGE_CHECK`      | true    | Check container images for available updates. Set to `false` to disable registry requests.           | - |
+| `DOCKER_STOPPED_CONTAINERS` | false | Also report stopped, exited, and paused containers. See [`DOCKER_STOPPED_CONTAINERS`](#docker-stopped-containers). | 0.22.0 |
 | `DOCKER_TIMEOUT`          | `2100ms`| Overrides the Docker API call timeout. Accepts Go duration format (e.g. `5s`, `2100ms`).            | - |
 | `EXCLUDE_CONTAINERS`      | unset   | Exclude containers from being monitored.                                                             | 0.15.3 |
 | `EXCLUDE_SMART`           | unset   | Exclude S.M.A.R.T. devices from being monitored.                                                     | 0.16.0 |
@@ -164,6 +177,10 @@ Environment variables may optionally be prefixed with `BESZEL_AGENT_`.
 | `NVML`                    | false   | Use NVML for NVIDIA GPU monitoring when `GPU_COLLECTOR` is unset.                                    | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h     | Interval to check for package updates. `0` disables checks. See [Package Updates](./package-updates). | 0.21.0 |
 | `PRIMARY_SENSOR`          | unset   | Display specific temperature sensor in 'All Systems' table.                                          | - |
+| `PROXMOX_INSECURE_TLS`    | true    | Skip TLS certificate verification for the Proxmox VE API. See [TLS certificates](./proxmox#tls).     | 0.22.0 |
+| `PROXMOX_NODE`            | detected | Name of the Proxmox VE node to monitor. See [Proxmox VE](./proxmox#configuration).                  | 0.22.0 |
+| `PROXMOX_TOKEN`           | unset   | Proxmox VE API token (`USER@REALM!TOKENID=SECRET`). Enables [Proxmox VE monitoring](./proxmox).      | 0.22.0 |
+| `PROXMOX_URL`             | `https://localhost:8006` | URL of the Proxmox VE API. See [Proxmox VE](./proxmox#configuration).               | 0.22.0 |
 | `SENSORS`                 | unset   | Whitelist or blacklist temperature sensors.                                                          | - |
 | `SENSORS_TIMEOUT`         | 2s      | Duration to customize the temperature collection timeout.                                            | 0.18.7 |
 | `SERVICE_PATTERNS`        | unset   | List of systemd service patterns to monitor.                                                         | 0.18.5 |
@@ -250,6 +267,16 @@ You may also set this to an empty string (`DOCKER_HOST=""`) to completely disabl
 ### `DOCKER_IMAGE_CHECK`
 
 The agent periodically queries container image registries to check whether newer images are available. Set `DOCKER_IMAGE_CHECK=false` to disable these checks and prevent the associated outbound registry requests. Image update checks are enabled by default.
+
+### `DOCKER_STOPPED_CONTAINERS` {#docker-stopped-containers}
+
+Set `DOCKER_STOPPED_CONTAINERS=true` to also report containers that are not running (exited, created, paused, or restarting). They appear in the containers table with their status, and containers that exited with an error or keep restarting are counted as issues in the systems table. Stopped containers have no resource usage, so they are not added to the charts.
+
+This is disabled by default because hosts with many exited containers, such as CI runners, would send and store an entry for each one.
+
+::: warning Requires hub 0.22.0 or newer
+Older hubs don't recognize stopped containers and show them in the charts as empty series.
+:::
 
 ### `DOCKER_TIMEOUT`
 

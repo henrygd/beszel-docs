@@ -67,6 +67,7 @@ Beszel consists of two main components: the **hub** and the **agent**.
 - **GPU usage / power draw** - Nvidia, AMD, and Intel.
 - **Battery charge** - Host system and some peripherals.
 - **Containers** - Status and metrics of all running Docker / Podman containers.
+- **Proxmox VE** - Status and metrics of virtual machines and LXC containers. See [Proxmox VE](./proxmox).
 - **S.M.A.R.T.** - Host system disk health (includes eMMC wear/EOL and Linux mdraid array health via sysfs when available).
 - **ZFS** - Pool capacity, usage, health, I/O throughput, scrub status, and per-dataset usage.
 - **Network monitors** - ICMP, TCP, HTTP, and DNS response time and packet loss, probed from the agent. See [Network Monitoring](./network-monitors).

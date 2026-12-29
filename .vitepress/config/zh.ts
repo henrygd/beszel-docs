@@ -101,6 +101,7 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
         { text: "GPU 监控", link: "gpu" },
         { text: "健康检查", link: "healthchecks" },
         { text: "心跳监控", link: "heartbeat" },
+        { text: "MCP 服务器", link: "mcp" },
         { text: "网络监控", link: "network-monitors" },
         {
           text: "通知",
@@ -136,6 +137,7 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
         { text: "OAuth / OIDC 认证", link: "oauth" },
         { text: "软件包更新", link: "package-updates" },
         { text: "Podman 监控", link: "podman" },
+        { text: "Proxmox VE", link: "proxmox" },
         { text: "REST API", link: "rest-api" },
         { text: "反向代理", link: "reverse-proxy" },
         { text: "S.M.A.R.T. 数据", link: "smart-data" },

@@ -1,6 +1,6 @@
 # Storage Pools
 
-Beszel monitors ZFS pools and Btrfs filesystems, reporting capacity, usage, health, and I/O throughput. ZFS monitoring also includes scrub status and dataset usage.
+Beszel monitors ZFS pools and Btrfs filesystems, reporting capacity, usage, health, scrub status, and I/O throughput. ZFS monitoring also includes dataset usage.
 
 ## ZFS
 
@@ -43,7 +43,7 @@ After updating the service, reload systemd and restart the agent.
 
 On Linux, the agent automatically discovers Btrfs filesystems through `/sys/fs/btrfs`. No Btrfs command-line tools or special agent image are required.
 
-Each filesystem appears as a storage pool, including filesystems that span multiple devices. The agent reports member-device error counters and marks a filesystem as `DEGRADED` when a device is missing. Btrfs scrub status and subvolume usage are not currently reported.
+Each filesystem appears as a storage pool, including filesystems that span multiple devices. The agent reports member-device error counters and marks a filesystem as `DEGRADED` when a device is missing. Subvolume usage is not currently reported.
 
 ### Docker agent
 
@@ -66,6 +66,26 @@ If the capacity query fails, the pool continues to be reported using sysfs backi
 
 The agent needs read access to Btrfs sysfs information. For recorded capacity reporting, its user must also be able to open a path on the mounted filesystem.
 
+### Scrub status
+
+Btrfs scrub status comes from the records `btrfs scrub start` keeps in `/var/lib/btrfs`. This includes scrubs run by scheduled tools that use `btrfs scrub start`, such as btrfsmaintenance.
+
+- **SCANNING** — a scrub is running. The percentage is an estimate based on the space in use.
+- **FINISHED** or **CANCELED** — the last scrub ended. Pool details show the number of errors it found (read, checksum, verify, and superblock errors, as counted by `btrfs scrub status`).
+- **None** — no scrub has been recorded, the records can't be read, or the last scrub was interrupted (for example, by a reboot) before it finished.
+
+The records are readable only by root:
+
+- **Docker agent** — mount the directory read-only. Mount the whole directory rather than individual files, because btrfs-progs replaces the files on every update.
+
+  ```yaml
+  beszel-agent:
+    volumes:
+      - /var/lib/btrfs:/var/lib/btrfs:ro
+  ```
+
+- **Binary agent** — scrub status is only available when the agent runs as root. The default systemd service runs as the `beszel` user, so Btrfs pools show **None**.
+
 ### Capacity reporting
 
 The agent prefers Btrfs’s recorded member-device capacity, which it queries through an accessible filesystem mount. If the query is unavailable or fails, it falls back to the backing-device sizes reported by sysfs.
@@ -78,15 +98,17 @@ When device health information is unavailable, health is **UNKNOWN**. Device det
 
 ## What is displayed
 
-- **Pools table** — each pool’s health, capacity, and usage, plus scrub status for ZFS.
+- **Pools table** — each pool’s health, capacity, usage, and scrub status.
 - **Per-pool charts** — usage and I/O throughput.
-- **Pool details** — device error counters; ZFS pools also include a sortable, filterable dataset list with usage.
+- **Pool details** — device error counters and scrub errors; ZFS pools also include a sortable, filterable dataset list with usage.
 
 ## Refresh interval
 
 Pool metrics are included in regular system updates. Capacity is refreshed approximately once per minute, while health and I/O are sampled with regular updates.
 
 Detailed pool information is refreshed on `ZFS_INTERVAL` (default `1h`). Despite its name, this setting applies to both ZFS and Btrfs pool details. See [Environment Variables](./environment-variables).
+
+Scrub status is part of pool details, so a scrub that starts or ends may not appear until the next refresh. Use **Refresh** in a pool’s row menu to update it immediately.
 
 ## Alerts
 
