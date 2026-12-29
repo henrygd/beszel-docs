@@ -100,8 +100,10 @@ sudo systemctl restart beszel-agent.service
 
 ```bash
 sudo groupadd podman-socket-proxy
-sudo usermod -aG podman-socket-proxy $USER
 sudo usermod -aG podman-socket-proxy beszel
+echo "d /run/podman-socket-proxy 2750 $USER podman-socket-proxy -" | sudo tee /etc/tmpfiles.d/podman-socket-proxy.conf
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/podman-socket-proxy.conf
+mkdir -p ~/.config/systemd/user
 cat > ~/.config/systemd/user/podman-socket-proxy.service << 'EOF'
 [Unit]
 Description=Podman ソケットプロキシ for beszel
@@ -111,15 +113,14 @@ Requires=podman.socket
 
 [Service]
 Type=simple
-ExecStartPre=/usr/bin/mkdir -p /run/podman-socket-proxy
-ExecStartPre=/usr/bin/chown %u:podman-socket-proxy /run/podman-socket-proxy
-ExecStart=/usr/bin/socat UNIX-LISTEN:/run/podman-socket-proxy/podman.sock,fork,user=%u,group=podman-socket-proxy,mode=0660 UNIX-CONNECT:%t/podman/podman.sock
+ExecStart=/usr/bin/socat UNIX-LISTEN:/run/podman-socket-proxy/podman.sock,fork,mode=0660 UNIX-CONNECT:%t/podman/podman.sock
 Restart=always
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 EOF
+sudo loginctl enable-linger $USER
 systemctl --user daemon-reload
 systemctl --user enable --now podman-socket-proxy.service
 ```
@@ -134,6 +135,7 @@ Environment="DOCKER_HOST=unix:///run/podman-socket-proxy/podman.sock"  # [!code 
 エージェントを再起動して、Podman API に接続できるようにします。
 
 ```bash
+sudo systemctl daemon-reload
 sudo systemctl restart beszel-agent.service
 ```
 
