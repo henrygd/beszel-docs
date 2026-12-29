@@ -83,8 +83,9 @@ Unofficial mobile clients for Beszel are maintained by third parties. You need a
 - **System stats** — Charts for CPU, memory, disks, network, temperatures, GPU, and more.
 - **Containers** — Docker and Podman containers with logs and details.
 - **Disks & services** — S.M.A.R.T. health and systemd services.
-- **Alerts & notifications** — View and edit alert rules, get notified when a system goes down.
-- **Privacy** — Talks only to your hub, with optional biometric sign-in.
+- **Alerts & notifications** — View and edit alert rules, get notified when a system goes down (via periodic background checks).
+- **Sign-in** — Email and password only (no SSO / OAuth or 2FA), with optional biometric sign-in on Android 10+.
+- **Privacy** — Talks only to your hub.
 - **Localization** — English and French.
 
 ### Installation
