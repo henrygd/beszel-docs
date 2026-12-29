@@ -99,7 +99,7 @@ sudo systemctl restart beszel-agent.service
 `beszel` ユーザーがアクセスできるプロキシソケットを作成します:
 
 ```bash
-sudo groupadd podman-socket
+sudo groupadd podman-socket-proxy
 sudo usermod -aG podman-socket-proxy $USER
 sudo usermod -aG podman-socket-proxy beszel
 cat > ~/.config/systemd/user/podman-socket-proxy.service << 'EOF'

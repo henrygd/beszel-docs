@@ -99,7 +99,7 @@ sudo systemctl restart beszel-agent.service
 创建 `beszel` 用户可以访问的代理套接字：
 
 ```bash
-sudo groupadd podman-socket
+sudo groupadd podman-socket-proxy
 sudo usermod -aG podman-socket-proxy $USER
 sudo usermod -aG podman-socket-proxy beszel
 cat > ~/.config/systemd/user/podman-socket-proxy.service << 'EOF'
