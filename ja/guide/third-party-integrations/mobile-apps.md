@@ -24,7 +24,7 @@
 
 ### インストール
 
-- [App Store] からインストール、または
+- [App Store](https://apps.apple.com/us/app/beszel/id6747600765) からインストール、または
 - `.ipa` を [releases](https://github.com/Loriage/Beszel-Swift-App/releases) からサイドロード。
   ::: tip
   ホーム画面にウィジェットが機能しない場合、`.ipa` をサイドロードしてインストールするとフル機能は使用できません。フル機能を利用するには App Store 版を使用してください。
