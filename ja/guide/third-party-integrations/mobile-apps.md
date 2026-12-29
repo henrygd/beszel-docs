@@ -71,12 +71,34 @@
 **iOS:** Xcode 16.0+ でソースからビルド（`HomelabSwift/Homelab.xcodeproj` を開く）。
 **Android:** [Releases](https://github.com/JohnnWi/homelab-project/releases) から APK をダウンロードまたは Android Studio でビルド。
 
+## Beszel Monitor (Android)
+
+**Beszel Monitor** は Beszel 用のネイティブ Android クライアント（Kotlin + Jetpack Compose）で、無料のオープンソースソフトウェア（GPL-3.0）です。
+
+- **GitHub:** [MatthieuTinnes/BeszelServerMonitor](https://github.com/MatthieuTinnes/BeszelServerMonitor)
+
+### 機能
+
+- **ダッシュボード** — すべてのシステムを緊急度順に一覧表示。
+- **システム統計** — CPU、メモリ、ディスク、ネットワーク、温度、GPU などのチャート。
+- **コンテナ** — Docker と Podman のコンテナ（ログと詳細を含む）。
+- **ディスクとサービス** — S.M.A.R.T. の健全性と systemd サービス。
+- **アラートと通知** — アラートルールの表示と編集、システムダウン時の通知（定期的なバックグラウンドチェックによる）。
+- **サインイン** — メールアドレスとパスワードのみ（SSO / OAuth と二要素認証は非対応）。Android 10+ では生体認証によるサインインも利用可能。
+- **プライバシー** — 通信先はご自身のハブのみ。
+- **ローカライゼーション** — 英語とフランス語。
+
+### インストール
+
+**Android (8.0+):** [Releases](https://github.com/MatthieuTinnes/BeszelServerMonitor/releases) から署名済み APK をダウンロードするか、リポジトリを [Obtainium](https://github.com/ImranR98/Obtainium) に追加して更新を受け取れます。
+
 ## サマリー
 
 | アプリ | プラットフォーム | ソース / ストア |
 | --- | --- | --- |
 | Beszel Companion | iOS | [App Store](https://apps.apple.com/us/app/beszel/id6747600765) · [GitHub](https://github.com/Loriage/Beszel-Swift-App) |
 | Beszel Mobile | Android, iOS | [GitHub](https://github.com/bayroqdor/beszel-android) (Releases の APK / IPA) |
+| Beszel Monitor | Android | [GitHub](https://github.com/MatthieuTinnes/BeszelServerMonitor) (Releases の APK / Obtainium) |
 | Homelab Dashboard | Android, iOS | [GitHub](https://github.com/JohnnWi/homelab-project) (APK / ソースからビルド) |
 
 これらのプロジェクトは公式の Beszel プロジェクトとは提携していません。問題や機能要望はそれぞれの GitHub リポジトリを利用してください。
