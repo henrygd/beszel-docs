@@ -8,16 +8,18 @@
 
 | 名前                    | デフォルト | 説明                                                                                                                                 |
 | ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENT_LISTEN`          | unset   | エージェント接続エンドポイントのみを提供する追加リスナーのポートまたは `host:port`。[下記](#agent-listen)を参照してください。 |
 | `APP_URL`               | unset   | ハブの URL。メールと通知のリンクに使用されます。サブパスで提供する場合は必ず設定してください（[serving at a subpath](./reverse-proxy) を参照）。                            |
-| `AUTO_LOGIN`            | unset   | すべての認証をバイパスし、単一ユーザーアカウントのみ使用する場合に設定してください。                                                      |
+| `AUTO_LOGIN`            | unset   | 自動的に認証するユーザーのメールアドレス。                                                      |
 | `CHECK_UPDATES`         | false   | ハブが更新をチェックし、通知を表示するかどうかを許可します。                                                                                 |
 | `CONTAINER_DETAILS`     | true    | ウェブ UI でコンテナの詳細（inspect、logs）を表示するかどうかを許可します。                                                                              |
 | `CSP`                   | unset   | `Content-Security-Policy` ヘッダーにこの値を追加します。                                                                                    |
 | `DISABLE_PASSWORD_AUTH` | false   | パスワード認証を無効にします。OAuth を使用したい場合はこちらを無効にしてください。                                                         |
 | `DISABLE_SSH`           | false   | ハブがエージェントへ SSH 接続を試みるかどうかを無効にします。エージェントは WebSocket で接続する必要があります。                         |
-| `HEARTBEAT_INTERVAL`    | `60`    | ハートビート ping の間隔（秒）。`HEARTBEAT_URL` が設定されている場合は無効になります。                                                     |
+| `HEARTBEAT_INTERVAL`    | `60`    | ハートビート ping の間隔（秒）。`HEARTBEAT_URL` が設定されていない場合は効果がありません。                                                     |
 | `HEARTBEAT_METHOD`      | `POST`  | ハートビート ping の HTTP メソッド。有効な値は `GET`、`POST`、`HEAD` です。                                                           |
 | `HEARTBEAT_URL`         | unset   | 定期的に外部 URL に ping を送信し、Beszel のヘルスチェックを行います。設定されていない場合は機能が無効になります。                      |
+| `MCP`                   | false   | AI アシスタント向けの [MCP サーバー](./mcp) を `/mcp` で有効にします。 |
 | `MFA_OTP`               | false   | ユーザーおよびスーパーユーザーに対してメール OTP 認証を有効にします。SMTP サーバーの設定が必要です。                               |
 | `OAUTH_DEFAULT_USER_ROLE` | `user` | `user`（デフォルト）または `readonly` を新規 OAuth ユーザーに割り当てます。`admin` などの他値は `user` にフォールバックし、警告が出ます。 |
 | `OAUTH_DISABLE_POPUP`   | false   | ポップアップウィンドウを無効にし、同一ウィンドウでログインします。リバースプロキシや埋め込みブラウザ環境で使用してください。               |
@@ -28,6 +30,16 @@
 | `USER_CREATION`         | false   | OAuth2 / OIDC の自動ユーザー作成を有効にします。                                                                                          |
 | `USER_EMAIL`            | unset   | 初回ユーザー作成時に使用するメールアドレスです。新規インストール時に管理者アカウントが作成されます。                                   |
 | `USER_PASSWORD`         | unset   | 初回ユーザー作成時に使用するパスワードです。                                                                                               |
+
+### `AGENT_LISTEN`
+
+デフォルトでは、エージェントはウェブ UI と同じポートに接続します。`AGENT_LISTEN` を設定すると、ハブはエージェント用の WebSocket エンドポイント（`/api/beszel/agent-connect`）のみを提供する別のポートでも待ち受けます。それ以外のパスはすべて 404 を返すため、このポートからウェブ UI や API にはアクセスできません。エージェントの認証方式（トークン、フィンガープリント、SSH キー）はメインポートと同じです。
+
+値にはポート（`AGENT_LISTEN=8091`、すべてのインターフェースで待ち受け）または `host:port` の組（`AGENT_LISTEN=127.0.0.1:8091`、`AGENT_LISTEN=[::1]:8091`）を指定します。値が無効な場合やポートをバインドできない場合、ハブは起動時に終了します。
+
+これは、ウェブ UI が認証を行うリバースプロキシの背後にあり（例: `TRUSTED_AUTH_HEADER` を使用）、メインポートを公開したくない場合に便利です。`--http=127.0.0.1:8090` でメインポートを localhost にバインドし（またはファイアウォールで制限し）、プロキシ経由でアクセスして、エージェントの `HUB_URL` をエージェント用ポートに向けてください（例: `HUB_URL=http://hub.example.com:8091`）。
+
+Docker で実行する場合は、エージェント用ポートの公開（`8091:8091`）を忘れないでください。
 
 ### `AUTO_LOGIN`
 
@@ -149,6 +161,7 @@ SMTP サーバーの設定が完了していない場合は有効化しないで
 | `DISK_USAGE_CACHE` | unset | 追加ディスクの使用状況をキャッシュする期間（例: `5m` や `1h`）を指定し、再チェックでディスクを起動しないようにする。 | 0.17.0 |
 | `DOCKER_HOST` | unset | Dockerホスト（docker.sock）をオーバーライドする。 | - |
 | `DOCKER_IMAGE_CHECK` | true | コンテナイメージの更新をチェックする。`false` に設定するとレジストリ要求を無効にする。 | - |
+| `DOCKER_STOPPED_CONTAINERS` | false | 停止、終了、一時停止しているコンテナも報告する。[`DOCKER_STOPPED_CONTAINERS`](#docker-stopped-containers) を参照。 | 0.22.0 |
 | `DOCKER_TIMEOUT` | `2100ms` | Docker API呼び出しのタイムアウトをオーバーライドする。Goの期間形式（例: `5s`、`2100ms`）を受け付ける。 | - |
 | `EXCLUDE_CONTAINERS` | unset | 監視対象から除外するコンテナ。 | 0.15.3 |
 | `EXCLUDE_SMART` | unset | 監視対象から除外する S.M.A.R.T. デバイス。 | 0.16.0 |
@@ -171,6 +184,10 @@ SMTP サーバーの設定が完了していない場合は有効化しないで
 | `NVML` | false | `GPU_COLLECTOR` が未設定の場合に NVIDIA GPU 監視に NVML を使用します。 | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h | パッケージ更新を確認する間隔。`0` はチェックを無効にします。[パッケージ更新](./package-updates) を参照。 | 0.21.0 |
 | `PRIMARY_SENSOR` | unset | 'All Systems' テーブルで表示する特定の温度センサー。 | - |
+| `PROXMOX_INSECURE_TLS` | true | Proxmox VE API の TLS 証明書検証をスキップする。[TLS 証明書](./proxmox#tls)を参照。 | 0.22.0 |
+| `PROXMOX_NODE` | 自動検出 | 監視する Proxmox VE ノードの名前。[Proxmox VE](./proxmox#configuration) を参照。 | 0.22.0 |
+| `PROXMOX_TOKEN` | unset | Proxmox VE API トークン（`USER@REALM!TOKENID=SECRET`）。[Proxmox VE 監視](./proxmox)を有効にする。 | 0.22.0 |
+| `PROXMOX_URL` | `https://localhost:8006` | Proxmox VE API の URL。[Proxmox VE](./proxmox#configuration) を参照。 | 0.22.0 |
 | `SENSORS` | unset | 温度センサーのホワイトリストまたはブラックリスト。[`SENSORS`](#sensors) と同じ構文を使用。デフォルトはホワイトリスト、`-` で始まる場合はブラックリスト。 | - |
 | `SENSORS_TIMEOUT` | 2s | 温度収集タイムアウトをカスタマイズする期間。 | 0.18.7 |
 | `SERVICE_PATTERNS` | unset | 監視対象の systemd サービスパターンのリスト。パターンのいずれかに一致するサービスが監視対象となり、それ以外は無視されます。 | 0.18.5 |
@@ -257,6 +274,16 @@ Docker監視を完全に無効にするには、これを空文字列に設定�
 ### `DOCKER_IMAGE_CHECK`
 
 エージェントは定期的にコンテナイメージレジストリに問い合わせ、新しいイメージがあるか確認します。`DOCKER_IMAGE_CHECK=false` を設定してこれらのチェックを無効にし、関連する外部レジストリリクエストを防ぎます。イメージ更新チェックはデフォルトで有効です。
+
+### `DOCKER_STOPPED_CONTAINERS` {#docker-stopped-containers}
+
+`DOCKER_STOPPED_CONTAINERS=true` を設定すると、実行中でないコンテナ（終了、作成済み、一時停止、再起動中）も報告します。これらはステータスとともにコンテナテーブルに表示され、エラーで終了したコンテナや再起動を繰り返すコンテナはシステムテーブルで問題としてカウントされます。停止中のコンテナにはリソース使用量がないため、チャートには追加されません。
+
+終了したコンテナが多数あるホスト（CI ランナーなど）では、そのすべてについてエントリが送信・保存されるため、デフォルトでは無効です。
+
+::: warning ハブ 0.22.0 以降が必要
+古いハブは停止中のコンテナを認識できず、チャートに空の系列として表示します。
+:::
 
 ### `DOCKER_TIMEOUT`
 
