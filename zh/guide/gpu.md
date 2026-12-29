@@ -17,7 +17,7 @@ Agent 会自动检测可用的 GPU 监控工具并为您的系统选择最佳工
 
 | 收集器          | 描述                                                    |
 | :-------------- | :------------------------------------------------------ |
-| `nvml`          | NVIDIA 管理库（实验性）。                               |
+| `nvml`          | NVIDIA 管理库。                                         |
 | `nvidia-smi`    | NVIDIA 系统管理接口（默认）。                           |
 | `amd_sysfs`     | 针对 AMD GPU 的直接 sysfs 监控。                        |
 | `rocm-smi`      | ROCm 系统管理接口（如果已安装则为默认）。               |
@@ -30,13 +30,13 @@ Agent 会自动检测可用的 GPU 监控工具并为您的系统选择最佳工
 
 ## NVIDIA GPU {#nvidia}
 
-可用收集器：`nvidia-smi`（默认）、`nvml`（实验性）、`nvtop`。
+可用收集器：`nvidia-smi`（默认）、`nvml`、`nvtop`。
 
 ### 推荐：NVML
 
-实验性的 NVML 集成允许 GPU 在空闲时进入省电模式 (RTD3)，而 `nvidia-smi` 可能会阻止这种情况。
+NVML 集成允许 GPU 在空闲时进入省电模式 (RTD3)，而 `nvidia-smi` 可能会阻止这种情况。
 
-要启用，请设置 `GPU_COLLECTOR=nvml`。欢迎在 [issue #1522](https://github.com/henrygd/beszel/issues/1522) 中提供反馈。
+要启用，请设置 `GPU_COLLECTOR=nvml`。
 
 ### Docker Agent
 
@@ -274,7 +274,11 @@ Apple Silicon GPU 监控是实验性的，需要通过显式设置 `GPU_COLLECTO
 
 推荐使用 `macmon`，因为它不需要 root 权限。要启用，请确保已安装 `macmon`，并设置 `GPU_COLLECTOR=macmon`。
 
-如果作为服务运行，请添加 `PATH="/opt/homebrew/bin:$PATH"` 以确保 Agent 能够找到它。
+如果 Agent 作为服务运行，可能无法在默认 `PATH` 中找到 `macmon`。对于 Homebrew 服务，请将下面这行添加到 [env 文件](./environment-variables#homebrew)中。该文件不会展开 `$PATH`，因此请列出每个目录。
+
+```ini
+PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+```
 
 ```bash
 brew install macmon

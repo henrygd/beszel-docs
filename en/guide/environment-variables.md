@@ -174,7 +174,7 @@ Environment variables may optionally be prefixed with `BESZEL_AGENT_`.
 | `MEM_CALC`                | unset   | Overrides the default memory calculation.                                                            | - |
 | `NETWORK`                 | unset   | Network for listener. "tcp", "tcp4", "tcp6", or "unix".                                              | - |
 | `NICS`                    | unset   | Whitelist or blacklist network interfaces.                                                           | 0.12.11 |
-| `NVML`                    | false   | Use experimental NVML integration for GPU monitoring.                                                | - |
+| `NVML`                    | false   | Use NVML for NVIDIA GPU monitoring when `GPU_COLLECTOR` is unset.                                    | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h     | Interval to check for package updates. `0` disables checks. See [Package Updates](./package-updates). | 0.21.0 |
 | `PRIMARY_SENSOR`          | unset   | Display specific temperature sensor in 'All Systems' table.                                          | - |
 | `PROXMOX_INSECURE_TLS`    | true    | Skip TLS certificate verification for the Proxmox VE API. See [TLS certificates](./proxmox#tls).     | 0.22.0 |
@@ -309,7 +309,7 @@ Comma-separated list of collectors to try in order. Overrides the default auto-d
 | Value           | Description                                      |
 | --------------- | ------------------------------------------------ |
 | `nvtop`         | nvtop (multi-vendor)                             |
-| `nvml`          | NVIDIA Management Library (requires `NVML=true`) |
+| `nvml`          | NVIDIA Management Library                        |
 | `nvidia-smi`    | NVIDIA System Management Interface               |
 | `intel_sysfs`   | Intel sysfs interface                            |
 | `intel_gpu_top` | Intel GPU top                                    |
@@ -490,9 +490,22 @@ Restart the service when finished: `nssm restart beszel-agent`
 
 ### Homebrew
 
-Environment variables can be changed in `~/.config/beszel/beszel-agent.env`.
+Environment variables are set in `~/.homebrew/services/beszel-agent.env`, or `$XDG_CONFIG_HOME/homebrew/services/beszel-agent.env` if `XDG_CONFIG_HOME` is set. Use one `KEY=value` per line:
+
+```ini
+KEY=ssh-ed25519 AAAA...
+LISTEN=45876
+EXTRA_FILESYSTEMS=sdb1,sdc1
+```
+
+- Values are used as-is. Do not wrap them in quotes, and variables such as `$PATH` are not expanded.
+- Lines starting with `#` are comments.
+- Homebrew ignores the file if it is group- or world-writable, so set its permissions with `chmod 600`.
+- The file is not used for services started with `sudo brew services`.
 
 Restart the service after editing: `brew services restart beszel-agent`
+
+If your configuration is still in `~/.config/beszel/beszel-agent.env`, see [Migrating from the henrygd/beszel tap](./agent-installation#homebrew-migration).
 
 ### Systemd
 

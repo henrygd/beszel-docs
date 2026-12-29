@@ -170,7 +170,7 @@
 | `MEM_CALC`                | 未设置 | 覆盖默认内存计算。                                                                           | - |
 | `NETWORK`                 | 未设置 | 监听器的网络类型。"tcp"、"tcp4"、"tcp6" 或 "unix"。                                          | - |
 | `NICS`                    | 未设置 | 网络接口的白名单或黑名单。                                                                   | 0.12.11 |
-| `NVML`                    | false  | 使用实验性 NVML 集成进行 GPU 监控。                                                          | - |
+| `NVML`                    | false  | 未设置 `GPU_COLLECTOR` 时，使用 NVML 监控 NVIDIA GPU。                                      | - |
 | `PACKAGE_UPDATES_INTERVAL` | 1h    | 检查软件包更新的间隔时间。设置为 `0` 可禁用检查。请参阅[软件包更新](./package-updates)。         | 0.21.0 |
 | `PRIMARY_SENSOR`          | 未设置 | 在"所有系统"表格中显示的特定温度传感器。                                                     | - |
 | `PROXMOX_INSECURE_TLS` | true | 跳过 Proxmox VE API 的 TLS 证书验证。请参阅 [TLS 证书](./proxmox#tls)。 | 0.22.0 |
@@ -305,7 +305,7 @@ Docker 套接字代理通过过滤 API 请求，提供了比直接连接 `docker
 | 值               | 说明                                              |
 | ---------------- | ------------------------------------------------- |
 | `nvtop`          | nvtop（多厂商）                                   |
-| `nvml`           | NVIDIA 管理库（需要 `NVML=true`）                 |
+| `nvml`           | NVIDIA 管理库                                     |
 | `nvidia-smi`     | NVIDIA 系统管理接口                               |
 | `intel_sysfs`    | Intel sysfs 接口                                  |
 | `intel_gpu_top`  | Intel GPU top                                     |
@@ -486,9 +486,22 @@ nssm set beszel-agent AppEnvironmentExtra "+EXTRA_FILESYSTEMS=D:,E:"
 
 ### Homebrew
 
-环境变量可以在 `~/.config/beszel/beszel-agent.env` 中更改。
+环境变量在 `~/.homebrew/services/beszel-agent.env` 中设置；如果设置了 `XDG_CONFIG_HOME`，则为 `$XDG_CONFIG_HOME/homebrew/services/beszel-agent.env`。每行一个 `KEY=value`：
+
+```ini
+KEY=ssh-ed25519 AAAA...
+LISTEN=45876
+EXTRA_FILESYSTEMS=sdb1,sdc1
+```
+
+- 值按原样使用。不要用引号括起来，`$PATH` 等变量也不会被展开。
+- 以 `#` 开头的行为注释。
+- 如果文件可被组或其他用户写入，Homebrew 会忽略它，因此请使用 `chmod 600` 设置权限。
+- 使用 `sudo brew services` 启动的服务不会使用此文件。
 
 编辑后重启服务: `brew services restart beszel-agent`
+
+如果您的配置仍在 `~/.config/beszel/beszel-agent.env` 中，请参阅[从 henrygd/beszel tap 迁移](./agent-installation#homebrew-migration)。
 
 ### Systemd
 
